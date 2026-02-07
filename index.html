@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BCA Result System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <img src="logo.png" class="logo">
+
+    <h1>DARAMVEER INSTITUTE OF TECHNOLOGY EUTCHD</h1>
+    <h2>BCA 1st Semester Result</h2>
+
+    <input type="number" id="roll" placeholder="Enter Roll No (1-5)">
+    <button onclick="showResult()">Check Result</button>
+
+    <div id="resultBox"></div>
+</div>
+
+<script>
+function showResult() {
+    let roll = document.getElementById("roll").value;
+
+    let students = {
+        1: {name:"R", c:80, math:90, cf:70, eng:60, mgmt:72},
+        2: {name:"N", c:75, math:78, cf:70, eng:75, mgmt:80},
+        3: {name:"Susheel Kumar", c:80, math:75, cf:70, eng:75, mgmt:72},
+        4: {name:"Arun Kumae", c:75, math:80, cf:78, eng:62, mgmt:75},
+        5: {name:"sarukh", c:78, math:75, cf:80, eng:70, mgmt:78},
+        6: {name:"shekhr", c:85, math:85, cf:88, eng:80, mgmt:84},
+        7: {name:"Aksit", c:80, math:68, cf:60, eng:72, mgmt:67}
+    
+       
+
+
+    };
+
+    if(students[roll]) {
+        let s = students[roll];
+        let total = s.c + s.math + s.cf + s.eng + s.mgmt;
+          let percentage = (total / 500 * 100).toFixed(2);
+        let result = (s.c>=33 && s.math>=33 && s.cf>=33 && s.eng>=33 && s.mgmt>=33) ? "PASS" : "FAIL";
+      
+
+        document.getElementById("resultBox").innerHTML = `
+        <h3>Result Details</h3>
+        <p><b>Roll No:</b> ${roll}</p>
+        <p><b>Name:</b> ${s.name}</p>
+
+        <table>
+            <tr><th>Subject</th><th>Marks</th></tr>
+            <tr><td>Programming in C</td><td>${s.c}</td></tr>
+            <tr><td>Mathematics</td><td>${s.math}</td></tr>
+            <tr><td>Computer Fundamentals</td><td>${s.cf}</td></tr>
+            <tr><td>Communication English</td><td>${s.eng}</td></tr>
+            <tr><td>Management</td><td>${s.mgmt}</td></tr>
+        </table>
+
+        <p><b>Total Marks:</b> ${total} / 500</p>
+        <p><b>Percentage:</b> ${percentage}%</p>
+        <p class="result">${result}</p>
+        `;
+    } else {
+        document.getElementById("resultBox").innerHTML =
+        "<p class='error'>❌ Result Not Found</p>";
+    }
+}
+</script>
+
+</body>
+</html>
